@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Missionary Hobbies</title>
+
+  <style>
+    body {
+      background-image: url("/hobbies.jpeg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+
+      min-height: 100vh;
+      margin: 0;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-family: Arial, sans-serif;
+    }
+
+    .page-card {
+      width: 85%;
+      max-width: 900px;
+
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(4px);
+
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+      text-align: center;
+    }
+
+    h1 {
+      color: navy;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border: none;
+      background-color: navy;
+      color: white;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #001a66;
+    }
+
+    .btn-danger {
+      background-color: #cc0000;
+    }
+
+    .btn-danger:hover {
+      background-color: #990000;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      color: navy;
+      font-size: 1rem;
+    }
+
+    th {
+      background-color: navy;
+      color: white;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(240, 240, 240, 0.8);
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: left;
+      color: navy;
+    }
+
+    strong {
+      color: navy;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-card">
+
+    <h1>Hobbies for <%= user.title %> <%= user.lastName %></h1>
+
+    <!-- Missionary Info -->
+    <div class="section-card">
+      <p><strong>User ID:</strong> <%= user.id %></p>
+      <p><strong>Last Name:</strong> <%= user.lastName %></p>
+    </div>
+
+    <!-- Add Hobby Button -->
+    <form action="/addHobbies/<%= user.id %>" method="GET">
+      <button type="submit" class="btn">Add Hobby</button>
+    </form>
+
+    <!-- Hobby List -->
+    <% if (hobbies.length === 0) { %>
+      <p style="margin-top: 1rem; color: navy;"><em>No hobbies found for this missionary.</em></p>
+    <% } else { %>
+
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Description</th>
+          <th>Date Learned</th>
+          <th>Delete</th>
+        </tr>
+
+        <% hobbies.forEach((hobby) => { %>
+          <tr>
+            <td><%= hobby.id %></td>
+            <td><%= hobby.hobby_description %></td>
+
+            <td>
+            <% 
+                let dateDisplay = "—";
+
+                if (hobby.date_learned) {
+                let d = hobby.date_learned;
+
+                // If string (e.g., "2025-11-12T00:00:00.000Z"), convert to Date
+                if (typeof d === "string") {
+                    d = new Date(d);
+                }
+
+                // If valid date, format as: Wed Nov 12 2025
+                if (d instanceof Date && !isNaN(d)) {
+                    dateDisplay = d.toDateString(); 
+                }
+                }
+            %>
+
+            <%= dateDisplay %>
+            </td>
+
+
+            <td>
+              <form action="/hobbies/<%= user.id %>/delete/<%= hobby.id %>" method="POST">
+                <button type="submit" class="btn btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+
+      </table>
+
+    <% } %>
+
+    <a href="/missionaries" class="btn" style="margin-top: 1.5rem;">Back</a>
+  </div>
+
+</body>
+</html>

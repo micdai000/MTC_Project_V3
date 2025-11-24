@@ -1,0 +1,143 @@
+<!--
+This page displays a form that lets you add a new user to the database.
+The form collects a username, password, and access level (Manager or User).
+When submitted, it sends the data to the /addUser route using POST.
+The page also includes a button to return to the Members page.
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Missionary</title>
+
+  <style>
+    body {
+      background-image: url("/flags.jpeg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-family: Arial, sans-serif;
+    }
+
+    .form-card {
+      width: 380px;
+
+      /* Same styling as login + dashboard */
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(4px);
+
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: navy;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-weight: bold;
+      color: navy;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background-color: navy;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #001a66;
+    }
+
+    .btn-secondary {
+      background-color: #cc0000;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: #990000;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="form-card">
+
+    <h1>Add New Missionary</h1>
+
+    <form action="/addMissionary" method="POST">
+
+      <label for="title">Title:</label>
+      <input type="text" id="title" name="title" placeholder="Title" required>
+
+      <label for="lastname">Last Name:</label>
+      <input type="text" id="lastname" name="lastName" placeholder="Last Name" required>
+
+      <label for="mission">Mission:</label>
+      <input type="text" id="mission" name="mission" placeholder="Mission" required>
+
+      <div class="button-row">
+        <button class="btn btn-primary" type="submit">Save Missionary</button>
+
+        <a href="/missionaries" class="btn btn-secondary">Back</a>
+      </div>
+
+    </form>
+
+  </div>
+
+</body>
+</html>

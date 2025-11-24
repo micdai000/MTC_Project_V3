@@ -1,0 +1,129 @@
+<!-- 
+This page creates a login form using HTML, Bootstrap, and EJS.
+Bootstrap provides the layout and styling for the centered login card.
+If the server sends an error message (like “Invalid login”), the EJS
+conditional displays it in red at the top of the form.
+The form sends the username and password to the /login route using POST,
+where the server checks the credentials. 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Page</title>
+
+<style>
+  body {
+    background-color: whitesmoke;
+    background-image: url("/flags.jpeg");
+    background-size: cover;     /* <-- switch between contain or cover */
+    background-repeat: no-repeat;
+    background-position: center;
+
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .login-card {
+    /* Slightly transparent white */
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+
+    padding: 2rem;
+    border-radius: 1rem;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 350px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h2 {
+    text-align: center;
+    margin: 0 0 1rem 0;
+    color: navy;
+    font-weight: bold;
+  }
+
+  label {
+    font-weight: bold;
+    color: navy;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  input {
+    width: 95%;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+
+  button {
+    width: 100%;
+    padding: 0.6rem;
+    background-color: navy;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.5rem;
+  }
+
+  button:hover {
+    background-color: #001a66;
+  }
+
+  #error_message {
+    color: red;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+</style>
+
+
+</head>
+
+<body>
+
+  <!-- FLOATING CENTER CARD -->
+  <div class="login-card">
+
+    <h2>Please log in</h2>
+
+    <% if (error_message && error_message !== "") { %>
+      <h3 id="error_message"><%= error_message %></h3>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" autofocus>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password">
+      </div>
+      <br>
+      <div>
+        <button type="submit">Login</button>
+      </div>
+    </form>
+
+  </div>
+</body>
+</html>

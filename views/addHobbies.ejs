@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Hobby</title>
+
+  <style>
+    body {
+      background-image: url("/hobbies.jpeg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+
+      min-height: 100vh;
+      margin: 0;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-family: Arial, sans-serif;
+    }
+
+    .page-card {
+      width: 85%;
+      max-width: 500px;
+
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(4px);
+
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+      text-align: center;
+    }
+
+    h1 {
+      color: navy;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: bold;
+      color: navy;
+      display: block;
+      text-align: left;
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border: none;
+      background-color: navy;
+      color: white;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #001a66;
+    }
+
+    .btn-secondary {
+      background-color: #666;
+    }
+
+    .btn-secondary:hover {
+      background-color: #444;
+    }
+
+    .error-box {
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border-radius: 0.5rem;
+      background-color: rgba(255, 0, 0, 0.2);
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-card">
+
+    <h1>Add Hobby for <%= user.title %> <%= user.lastName %></h1>
+
+    <% if (typeof error_message !== 'undefined' && error_message) { %>
+      <div class="error-box"><%= error_message %></div>
+    <% } %>
+
+    <form action="/addHobbies/<%= user.id %>" method="POST">
+
+      <label for="hobby_description">Hobby Description</label>
+      <input type="text" id="hobby_description" name="hobby_description" maxlength="50" required>
+
+      <label for="date_learned">Date Learned</label>
+      <input type="date" id="date_learned" name="date_learned" required>
+
+      <button type="submit" class="btn" style="margin-right: 1rem;">Save</button>
+
+      <a href="/displayHobbies?id=<%= user.id %>" class="btn btn-secondary">Back</a>
+
+    </form>
+
+  </div>
+
+  <script>
+    // Autofocus the first field
+    window.addEventListener('DOMContentLoaded', () => {
+      const firstInput = document.querySelector('input[type="text"]');
+      if (firstInput) firstInput.focus();
+    });
+  </script>
+
+</body>
+</html>
