@@ -26,6 +26,7 @@ talks to the database, and sends the right pages back to the browser.
 // file instead of inside our code. That makes it safer and easier to change per machine.
 require('dotenv').config();
 
+
 const express = require("express"); // Imports Express, the framework we use to build the web server and define routes.
 const path = require("path"); // Built-in Node module for working with file paths in a safe, cross-platform way.
 const knex = require("knex")({ 
@@ -35,7 +36,8 @@ const knex = require("knex")({
     user : process.env.DB_USER || "postgres",
     password : process.env.DB_PASSWORD || "admin",
     database : process.env.DB_NAME || "mtc",
-    port : process.env.DB_PORT || 5432
+    port : process.env.DB_PORT || 5432,
+    ssl: { rejectUnauthorized: false }
   }
 }); // Knex allows you to talk to the Database. We set up Knex here so we can 
 // talk to our PostgreSQL database using JavaScript instead of raw SQL everywhere
@@ -97,7 +99,7 @@ app.post("/login", (req, res) => {
 
     knex.select("username", "password", "level")
     .from('users')
-    .where("username", sName)
+    .whereILike("username", sName)
     .andWhere("password", sPassword)
     .then(users => {
 
